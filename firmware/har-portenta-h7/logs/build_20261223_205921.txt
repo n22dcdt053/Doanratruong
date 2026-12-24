@@ -1,0 +1,208 @@
+== commit d247a62 (project har-portenta-h7 chua commit) | 2026-12-23 20:59:22
+Processing trong (platform: ststm32; board: portenta_h7_m7; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/portenta_h7_m7.html
+PLATFORM: ST STM32 (20.0.0) > Arduino Portenta H7 (M7 core)
+HARDWARE: STM32H747XIH6 480MHz, 511.35KB RAM, 768KB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-arduino-mbed @ 4.6.0 
+ - tool-dfuutil-arduino @ 1.11.0 
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 41 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio\build\trong\src\main.cpp.o
+Generating LD script .pio\build\trong\cpp.linker_script.ld
+Compiling .pio\build\trong\FrameworkArduinoVariant\variant.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\Interrupts.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\Serial.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\Tone.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\USB\PluggableUSBDevice.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\USB\USBCDC.cpp.o
+Archiving .pio\build\trong\libFrameworkArduinoVariant.a
+Indexing .pio\build\trong\libFrameworkArduinoVariant.a
+Compiling .pio\build\trong\FrameworkArduino\USB\USBSerial.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\abi.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\CanMsg.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\CanMsgRingbuffer.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\Common.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\IPAddress.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\PluggableUSB.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\Print.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\Stream.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\api\String.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\arm_hal_random.c.o
+Compiling .pio\build\trong\FrameworkArduino\as_mbed_library\variant.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\itoa.c.o
+Compiling .pio\build\trong\FrameworkArduino\main.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\mbed\platform\cxxsupport\mstd_mutex.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\pinToIndex.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\random_seed.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\timer.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\wiring.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\wiring_analog.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\wiring_digital.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\wiring_pulse.cpp.o
+Compiling .pio\build\trong\FrameworkArduino\wiring_shift.cpp.o
+Archiving .pio\build\trong\libFrameworkArduino.a
+Indexing .pio\build\trong\libFrameworkArduino.a
+Linking .pio\build\trong\firmware.elf
+Checking size .pio\build\trong\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  11.7% (used 61192 bytes from 523624 bytes)
+Flash: [==        ]  17.4% (used 137192 bytes from 786432 bytes)
+Building .pio\build\trong\firmware.bin
+========================= [SUCCESS] Took 49.04 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+trong          SUCCESS   00:00:49.040
+========================= 1 succeeded in 00:00:49.040 =========================
+
+********************************************************************************
+We found 2.34GB of unnecessary PlatformIO system data (temporary files, unnecessary packages, etc.).
+Use `pio system prune --dry-run` to list them or `pio system prune` to save disk space.
+exit 0
+Processing mamba (platform: ststm32; board: portenta_h7_m7; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/portenta_h7_m7.html
+PLATFORM: ST STM32 (20.0.0) > Arduino Portenta H7 (M7 core)
+HARDWARE: STM32H747XIH6 480MHz, 511.35KB RAM, 768KB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-arduino-mbed @ 4.6.0 
+ - tool-dfuutil-arduino @ 1.11.0 
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 41 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio\build\mamba\src\main.cpp.o
+Generating LD script .pio\build\mamba\cpp.linker_script.ld
+Compiling .pio\build\mamba\FrameworkArduinoVariant\variant.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\Interrupts.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\Serial.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\Tone.cpp.o
+In file included from src\main.cpp:12:0:
+src\../../common/mamba.c: In function 'MambaError Mamba_Forward(Mamba_Variables*, Tensor*, Tensor*)':
+src\../../common/mamba.c:84:9: warning: unused variable 'dim' [-Wunused-variable]
+     int dim = hidden_states->d3;
+         ^~~
+Compiling .pio\build\mamba\FrameworkArduino\USB\PluggableUSBDevice.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\USB\USBCDC.cpp.o
+Archiving .pio\build\mamba\libFrameworkArduinoVariant.a
+Indexing .pio\build\mamba\libFrameworkArduinoVariant.a
+Compiling .pio\build\mamba\FrameworkArduino\USB\USBSerial.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\abi.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\CanMsg.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\CanMsgRingbuffer.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\Common.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\IPAddress.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\PluggableUSB.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\Print.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\Stream.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\api\String.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\arm_hal_random.c.o
+Compiling .pio\build\mamba\FrameworkArduino\as_mbed_library\variant.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\itoa.c.o
+Compiling .pio\build\mamba\FrameworkArduino\main.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\mbed\platform\cxxsupport\mstd_mutex.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\pinToIndex.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\random_seed.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\timer.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\wiring.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\wiring_analog.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\wiring_digital.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\wiring_pulse.cpp.o
+Compiling .pio\build\mamba\FrameworkArduino\wiring_shift.cpp.o
+Archiving .pio\build\mamba\libFrameworkArduino.a
+Indexing .pio\build\mamba\libFrameworkArduino.a
+Linking .pio\build\mamba\firmware.elf
+Checking size .pio\build\mamba\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  11.7% (used 61256 bytes from 523624 bytes)
+Flash: [====      ]  43.2% (used 339920 bytes from 786432 bytes)
+Building .pio\build\mamba\firmware.bin
+========================= [SUCCESS] Took 46.30 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+mamba          SUCCESS   00:00:46.304
+========================= 1 succeeded in 00:00:46.304 =========================
+exit 0
+Processing mlp (platform: ststm32; board: portenta_h7_m7; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/portenta_h7_m7.html
+PLATFORM: ST STM32 (20.0.0) > Arduino Portenta H7 (M7 core)
+HARDWARE: STM32H747XIH6 480MHz, 511.35KB RAM, 768KB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-arduino-mbed @ 4.6.0 
+ - tool-dfuutil-arduino @ 1.11.0 
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 41 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio\build\mlp\src\main.cpp.o
+Generating LD script .pio\build\mlp\cpp.linker_script.ld
+Compiling .pio\build\mlp\FrameworkArduinoVariant\variant.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\Interrupts.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\Serial.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\Tone.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\USB\PluggableUSBDevice.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\USB\USBCDC.cpp.o
+Archiving .pio\build\mlp\libFrameworkArduinoVariant.a
+Indexing .pio\build\mlp\libFrameworkArduinoVariant.a
+Compiling .pio\build\mlp\FrameworkArduino\USB\USBSerial.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\abi.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\CanMsg.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\CanMsgRingbuffer.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\Common.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\IPAddress.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\PluggableUSB.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\Print.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\Stream.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\api\String.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\arm_hal_random.c.o
+Compiling .pio\build\mlp\FrameworkArduino\as_mbed_library\variant.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\itoa.c.o
+Compiling .pio\build\mlp\FrameworkArduino\main.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\mbed\platform\cxxsupport\mstd_mutex.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\pinToIndex.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\random_seed.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\timer.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\wiring.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\wiring_analog.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\wiring_digital.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\wiring_pulse.cpp.o
+Compiling .pio\build\mlp\FrameworkArduino\wiring_shift.cpp.o
+Archiving .pio\build\mlp\libFrameworkArduino.a
+Indexing .pio\build\mlp\libFrameworkArduino.a
+Linking .pio\build\mlp\firmware.elf
+Checking size .pio\build\mlp\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  11.7% (used 61192 bytes from 523624 bytes)
+Flash: [====      ]  42.3% (used 332992 bytes from 786432 bytes)
+Building .pio\build\mlp\firmware.bin
+========================= [SUCCESS] Took 42.59 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+mlp            SUCCESS   00:00:42.588
+========================= 1 succeeded in 00:00:42.588 =========================
+exit 0

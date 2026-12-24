@@ -1,0 +1,3 @@
+Mo phong STM32H747 (loi Cortex-M7) bang Renode 1.17.1 | 20261223_210842
+Day la ket qua MO PHONG, khong phai do tren bo. Khong dung cho thoi gian va nang luong.
+[mlp] 20 mau | lech nhan so voi PC: 0/20 | max|dlogit|=1.912e-06 | MAE=6.446e-07 | heap xin tu sbrk: 0 B | elf sha256 0ebb782a131f70a2 | may tinh chay 7 s
