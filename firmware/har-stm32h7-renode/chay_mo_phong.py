@@ -2,6 +2,7 @@
 
   py -3 chay_mo_phong.py                  # ca hai mo hinh, 20 mau
   py -3 chay_mo_phong.py --mau 2947       # du tap kiem tra, chia nhieu tien trinh
+  py -3 chay_mo_phong.py --mau 2947 --tat-fma   # bien dich khong dung lenh nhan-cong gop, de tim nguon sai so
 
 Ket qua chi cho biet DO KHOP. Renode khong mo phong thoi gian va nang luong cua chip that.
 """
@@ -16,19 +17,19 @@ F32 = R / "firmware/host/logs/uci_test.f32"
 ROW = 570 * 4
 
 
-def build(m, out):
+def build(m, out, them=()):
     inc = ["ml/results/mamba_retrained", "firmware/common", "MambaLite-Micro/csrc",
            "MambaLite-Micro/examples/mambahar-arduino-6/include"]
     elf = out / f"{m}.elf"
     subprocess.run([str(GCC), "-std=gnu11", "-Os", "-mcpu=cortex-m7", "-mthumb", "-mfloat-abi=softfp",
                     "-mfpu=fpv5-d16", "-ffunction-sections", "-fdata-sections", "-Wl,--gc-sections",
-                    f"-DHAR_MODEL={1 if m == 'mamba' else 2}", *[f"-I{R / i}" for i in inc],
+                    f"-DHAR_MODEL={1 if m == 'mamba' else 2}", *them, *[f"-I{R / i}" for i in inc],
                     str(P / "src/main.c"), "-T", str(P / "stm32h747.ld"), "-nostartfiles",
                     "--specs=nosys.specs", "-lm", "-o", str(elf)], check=True, stderr=subprocess.DEVNULL)
     return elf
 
 
-def start(elf, data, n, k, out):
+def start(elf, data, n, k, out, cong=41230):
     b, u, s = out / f"{elf.stem}_{k}.f32", out / f"{elf.stem}_{k}.txt", out / f"{elf.stem}_{k}.resc"
     b.write_bytes(data)
     w = lambda p: str(p).replace("\\", "/")
@@ -44,9 +45,9 @@ emulation SetGlobalAdvanceImmediately true
 start
 """)
     log = open(out / f"{elf.stem}_{k}.log", "w")
-    p = subprocess.Popen([str(RENODE), "--disable-xwt", "--plain", "--port", str(41230 + k), str(s)],
+    p = subprocess.Popen([str(RENODE), "--disable-xwt", "--plain", "--port", str(cong + k), str(s)],
                          stdin=subprocess.DEVNULL, stdout=log, stderr=log, cwd=RENODE.parent)
-    return p, u, 41230 + k
+    return p, u, cong + k
 
 
 def cho_xong(p, port, han):
@@ -77,19 +78,23 @@ def main():
     a.add_argument("--mau", type=int, default=20)
     a.add_argument("--tien-trinh", type=int, default=max(1, (os.cpu_count() or 2) // 2))
     a.add_argument("--han", type=int, default=3600, help="gioi han giay moi mo hinh")
+    a.add_argument("--tat-fma", action="store_true", help="them -ffp-contract=off")
+    a.add_argument("--cong", type=int, default=41230, help="cong monitor dau tien, doi khi chay song song")
     a = a.parse_args()
+    them, ten = (["-ffp-contract=off"], "renode_tat_fma") if a.tat_fma else ([], "renode")
     raw = F32.read_bytes()
     N = min(a.mau, len(raw) // ROW)
     ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     ok, L = True, [f"Mo phong STM32H747 (loi Cortex-M7) bang Renode 1.17.1 | {ts}",
-                   "Day la ket qua MO PHONG, khong phai do tren bo. Khong dung cho thoi gian va nang luong."]
+                   "Day la ket qua MO PHONG, khong phai do tren bo. Khong dung cho thoi gian va nang luong.",
+                   "Co bien dich them: " + (" ".join(them) or "khong")]
     for m in a.mo_hinh:
         out = pathlib.Path(tempfile.mkdtemp(prefix="renode_har_"))
-        elf = build(m, out)
+        elf = build(m, out, them)
         T = min(a.tien_trinh, N)
         cut = [N * k // T for k in range(T + 1)]
         t0 = time.time()
-        J = [start(elf, raw[cut[k] * ROW:cut[k + 1] * ROW], cut[k + 1] - cut[k], k, out) for k in range(T)]
+        J = [start(elf, raw[cut[k] * ROW:cut[k + 1] * ROW], cut[k + 1] - cut[k], k, out, a.cong) for k in range(T)]
         rows, heap, err = {}, set(), None
         try:
             for k, (p, u, port) in enumerate(J):
@@ -115,15 +120,19 @@ def main():
         ref = {int(r[0]): (int(r[1]), [float(x) for x in r[2:8]]) for r in ref if r and r[0].isdigit()}
         d = [abs(x - y) for i in rows for x, y in zip(rows[i][1], ref[i][1])]
         bad = sum(rows[i][0] != ref[i][0] for i in rows)
+        f4 = lambda x: struct.pack('<f', x)
+        bit = sum(f4(x) == f4(y) for i in rows for x, y in zip(rows[i][1], ref[i][1]))
+        qua = sum(max(abs(x - y) for x, y in zip(rows[i][1], ref[i][1])) > 1e-4 for i in rows)
         L += [f"[{m}] {N} mau | lech nhan so voi PC: {bad}/{N} | max|dlogit|={max(d):.3e} | MAE={sum(d) / len(d):.3e}"
+              f" | trung tung bit FP32: {bit}/{len(d)} logit | mau co sai so > 1e-4: {qua}"
               f" | heap xin tu sbrk: {max(heap)} B | elf sha256 {hashlib.sha256(elf.read_bytes()).hexdigest()[:16]}"
               f" | may tinh chay {time.time() - t0:.0f} s"]
-        with open(P / f"logs/renode_{m}_{N}_{ts}.csv", "w", newline="") as f:
+        with open(P / f"logs/{ten}_{m}_{N}_{ts}.csv", "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["idx", "pred"] + [f"l{c}" for c in range(6)])
             for i in sorted(rows):
                 w.writerow([i, rows[i][0]] + [f"{x:.9g}" for x in rows[i][1]])
-    (P / f"logs/renode_{N}_{ts}.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (P / f"logs/{ten}_{'-'.join(a.mo_hinh)}_{N}_{ts}.txt" if a.tat_fma else P / f"logs/renode_{N}_{ts}.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
     sys.exit(not ok)
 

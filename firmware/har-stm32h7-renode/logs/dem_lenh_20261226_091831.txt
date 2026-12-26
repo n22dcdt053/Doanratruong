@@ -1,0 +1,4 @@
+So lenh Cortex-M7 moi suy luan, dem bang Renode 1.17.1 (STM32H747, -Os) | 20261226_091831
+Dau vao cho phep UOC TINH, khong phai so do tren bo.
+[mamba] 10 mau: 6843020 lenh/suy luan | 20 mau: 6842831 lenh/suy luan | khung (khong suy luan), 20 mau: 21258
+[mlp] 10 mau: 182379 lenh/suy luan | 20 mau: 182379 lenh/suy luan | khung (khong suy luan), 20 mau: 21258

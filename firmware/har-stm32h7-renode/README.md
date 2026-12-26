@@ -13,8 +13,17 @@ Từ thư mục `firmware/har-stm32h7-renode`:
 
     py -3 chay_mo_phong.py                              # 20 mẫu, dưới 1 phút
     py -3 chay_mo_phong.py --mau 2947 --tien-trinh 4    # đủ tập kiểm tra, khoảng 2-3 phút
+    py -3 chay_mo_phong.py --mau 2947 --tat-fma         # biên dịch với -ffp-contract=off
+    py -3 dem_lenh.py                                   # đếm số lệnh mỗi suy luận
 
 Kết quả nằm trong `logs/`: tệp `.txt` là tóm tắt, tệp `.csv` là nhãn và logits từng mẫu.
+
+## Nguyên nhân sai số logit
+Bản mặc định dùng lệnh nhân-cộng gộp (FMA), làm tròn một lần, nên Mamba lệch tối đa 2,446e-4 so với bản C trên PC
+(vượt ngưỡng đề xuất 1e-4 ở 25/2.947 mẫu, không đổi nhãn). Với `--tat-fma`, cả 17.682 logit của mỗi mô hình trùng từng bit.
+
+## Ước tính, không phải số đo
+`dem_lenh.py` chỉ đếm lệnh; Renode không mô phỏng số chu kỳ. Thời gian và năng lượng suy ra từ số lệnh là ước tính.
 
 ## Khác gì firmware Portenta
 Renode không có mô tả bo Portenta và firmware Arduino in qua USB, nên ở đây dùng chương trình tối giản

@@ -63,7 +63,11 @@ static void put_int(int v)
 }
 
 /* Bao cho script tren PC biet da xong: 1 = du mau, 2 = loi CPU */
+#ifdef DEM_LENH /* WFI de vong cho khong bi dem vao so lenh */
+static void het(uint32_t ma) { REG(0x60700004) = ma; for (;;) __asm volatile("wfi"); }
+#else
 static void het(uint32_t ma) { REG(0x60700004) = ma; for (;;) { } }
+#endif
 
 int main(void)
 {
@@ -72,7 +76,11 @@ int main(void)
     int n = (int)N_SAMPLES;
     for (int s = 0; s < n; s++) {
         float lg[6] = {0};
+#if defined(DEM_LENH) && DEM_LENH == 0 /* chay khong suy luan, de tru phan khung */
+        int pred = 0;
+#else
         int pred = FWD(SAMPLES + 570 * s, lg);
+#endif
         put_int(s); put(","); put_int(pred);
         for (int c = 0; c < 6; c++) {
             uint32_t u;
